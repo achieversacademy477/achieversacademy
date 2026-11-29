@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Achiever’s Academy</title>
+<style>
+:root{--bg:#fff;--text:#1f2328;--muted:#5b636d;--brand:#12355b;--on-brand:#fff;--line:#d8dee4;--soft:#f3f6f9;--link:#0b5cad;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--text:#e6e9ed;--muted:#a0a8b1;--brand:#2b5c94;--line:#2c343d;--soft:#18202a;--link:#7db4f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151b;--text:#e6e9ed;--muted:#a0a8b1;--brand:#2b5c94;--line:#2c343d;--soft:#18202a;--link:#7db4f0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,Arial,Helvetica,sans-serif}
+a{color:var(--link)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{background:var(--brand);color:var(--on-brand)}
+header.top .wrap{padding-top:18px;padding-bottom:6px}
+.logo{font-size:1.7rem;font-weight:700;color:var(--on-brand);text-decoration:none}
+.tag{margin:0;font-size:.9rem;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+nav a{color:var(--on-brand);text-decoration:none;padding:9px 14px;font-weight:600;border-radius:6px 6px 0 0}
+nav a:hover{background:rgba(255,255,255,.15)}
+nav a.on{background:var(--bg);color:var(--text)}
+main{padding:24px 0 48px;min-height:60vh}
+h1{font-size:1.6rem;color:var(--brand);margin:0 0 6px}
+h2{font-size:1.2rem;margin:26px 0 8px;color:var(--brand)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2{color:var(--link)}}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2{color:var(--link)}
+.lead{color:var(--muted);margin:0 0 18px}
+section.page{display:none}section.page.show{display:block}
+.search{display:flex;gap:8px;max-width:640px;margin:18px 0}
+input[type=search]{flex:1;padding:12px 14px;font-size:1rem;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+input[type=search]:focus{outline:none;border-color:var(--brand)}
+button,.btn{font:inherit;font-weight:600;background:var(--brand);color:var(--on-brand);border:0;border-radius:6px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{filter:brightness(1.12)}
+button.ghost{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+button.ghost.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:8px}
+.tile{display:block;padding:20px 16px;background:var(--soft);border:1px solid var(--line);border-radius:6px;color:var(--text);text-decoration:none;font-weight:700}
+.tile span{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:4px}
+.tile:hover{border-color:var(--brand)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.row:nth-child(even){background:var(--soft)}
+.row .links{display:flex;gap:16px;font-weight:600}
+.row .links a{min-width:70px}
+.cat{margin:22px 0 0;padding:6px 4px;border-bottom:2px solid var(--brand);font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.empty{padding:16px 4px;color:var(--muted)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.month{border:1px solid var(--line);border-radius:6px;padding:10px}
+.month h3{margin:0 0 8px;font-size:1rem}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.days a{text-align:center;padding:5px 0;font-size:.85rem;background:var(--soft);border-radius:4px;text-decoration:none}
+.days a:hover{background:var(--brand);color:var(--on-brand)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0}.card p{margin:0;color:var(--muted);flex:1}
+.price{font-size:1.3rem;font-weight:700}
+dialog{border:1px solid var(--line);border-radius:8px;padding:14px;width:min(720px,94vw);background:var(--bg);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.vid{aspect-ratio:16/9;background:var(--soft);display:grid;place-items:center;text-align:center;padding:12px;margin:10px 0}
+.vid iframe{width:100%;height:100%;border:0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:18px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home">Achiever’s Academy</a>
+<p class="tag">Free maths videos, worksheets and daily practice</p>
+<nav id="nav" aria-label="Main">
+<a href="#videos" data-r="videos">Videos</a>
+<a href="#worksheets" data-r="worksheets">Worksheets</a>
+<a href="#5-a-day" data-r="5-a-day">5-a-Day</a>
+<a href="#cards" data-r="cards">Revision Cards</a>
+<a href="#about" data-r="about">About Us</a>
+</nav></div></header>
+
+<main class="wrap">
+<section class="page" id="p-home">
+<h1>Find a topic</h1>
+<p class="lead">Search for a topic to get its video, worksheet and answers.</p>
+<form class="search" id="hsearch" role="search"><input type="search" id="hq" placeholder="e.g. Quadratic Equations, Percentages" aria-label="Search topics" autocomplete="off"><button type="submit">Search</button></form>
+<div id="hres"></div>
+<h2>Start here</h2>
+<div class="grid">
+<a class="tile" href="#videos">Videos<span>Lessons for every topic</span></a>
+<a class="tile" href="#worksheets">Worksheets<span>Practice questions and answers</span></a>
+<a class="tile" href="#5-a-day">5-a-Day<span>Five questions, every day</span></a>
+<a class="tile" href="#cards">Revision Cards<span>Order printed card decks</span></a>
+<a class="tile" href="#about">About Us<span>Who we are</span></a>
+</div>
+</section>
+
+<section class="page" id="p-videos">
+<h1 id="vtitle">Videos and Worksheets</h1>
+<p class="lead" id="vlead">Each topic has a video lesson, a practice worksheet and an answer sheet.</p>
+<div class="bar">
+<input type="search" id="vq" placeholder="Filter topics" aria-label="Filter topics" style="max-width:280px">
+<button class="ghost on" id="bTopic" type="button">By topic</button>
+<button class="ghost" id="bAZ" type="button">A–Z</button>
+</div>
+<div id="vlist"></div>
+</section>
+
+<section class="page" id="p-5-a-day">
+<h1>5-a-Day</h1>
+<p class="lead">Five practice questions for every day of the year. Pick a level, then a day.</p>
+<div class="bar" id="tiers"></div>
+<div class="bar" id="modes"></div>
+<div class="months" id="months"></div>
+</section>
+
+<section class="page" id="p-cards">
+<h1>Revision Cards</h1>
+<p class="lead">Printed card decks for quick revision. Tap order to message us on WhatsApp.</p>
+<div class="cards" id="shop"></div>
+</section>
+
+<section class="page" id="p-about">
+<h1>About Us</h1>
+<p>Achiever’s Academy offers free, simple maths resources for students and teachers. Every topic has a video lesson, a worksheet and an answer sheet, and the 5-a-Day sets keep skills sharp all year.</p>
+<p>Replace this text with your own story, your team and a way to contact you.</p>
+<p><a class="btn" id="contact" href="#about">Message us on WhatsApp</a></p>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Achiever’s Academy</div></footer>
+
+<dialog id="vd">
+<strong id="vdt"></strong>
+<div class="vid" id="vbox"></div>
+<div style="display:flex;justify-content:space-between;gap:8px"><a id="vyt" href="#" target="_blank" rel="noopener">Open on YouTube</a><button type="button" id="vclose">Close</button></div>
+</dialog>
+
+<script>
+/* ===== EDIT ME: settings and content ===== */
+var CFG={whatsapp:"910000000000",currency:"$",pdfFolder:"pdfs/"};
+/* [category, topic, YouTube video ID (leave "" until you have one)] */
+var TOPICS=[
+["Number","Addition and Subtraction",""],["Number","Multiplication and Division",""],["Number","Negative Numbers",""],["Number","Fractions",""],["Number","Decimals",""],["Number","Percentages",""],["Number","Rounding",""],["Number","Standard Form",""],["Number","Indices",""],["Number","Prime Factors, HCF and LCM",""],
+["Algebra","Simplifying Expressions",""],["Algebra","Expanding and Factorising",""],["Algebra","Solving Linear Equations",""],["Algebra","Inequalities",""],["Algebra","Sequences",""],["Algebra","Straight Line Graphs",""],["Algebra","Simultaneous Equations",""],["Algebra","Quadratic Equations",""],["Algebra","Rearranging Formulae",""],
+["Ratio and Proportion","Ratio",""],["Ratio and Proportion","Direct and Inverse Proportion",""],["Ratio and Proportion","Speed, Distance and Time",""],["Ratio and Proportion","Compound Interest",""],
+["Geometry","Angles",""],["Geometry","Area and Perimeter",""],["Geometry","Volume and Surface Area",""],["Geometry","Circles",""],["Geometry","Pythagoras’ Theorem",""],["Geometry","Trigonometry",""],["Geometry","Transformations",""],["Geometry","Constructions and Loci",""],
+["Statistics and Probability","Averages",""],["Statistics and Probability","Probability",""],["Statistics and Probability","Charts and Graphs",""],["Statistics and Probability","Scatter Graphs",""]
+];
+var TIERS=["Foundation","Foundation Plus","Higher","Higher Plus"];
+var PRODUCTS=[
+{n:"GCSE Maths Revision Cards: Foundation",d:"Key methods and worked examples on 100 cards.",p:12},
+{n:"GCSE Maths Revision Cards: Higher",d:"Grade 6–9 topics with exam-style questions.",p:12},
+{n:"Formula Flash Cards",d:"Every formula you need to remember, one per card.",p:8}
+];
+/* ========================================= */
+var $=function(s){return document.querySelector(s)};
+var slug=function(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+
+function rowHTML(t,i){var s=slug(t[1]);
+return '<div class="row"><span>'+esc(t[1])+'</span><span class="links"><a href="#" data-v="'+i+'">Video</a><a href="'+CFG.pdfFolder+'worksheets/'+s+'.pdf" target="_blank" rel="noopener">Worksheet</a><a href="'+CFG.pdfFolder+'answers/'+s+'.pdf" target="_blank" rel="noopener">Answers</a></span></div>'}
+function match(q){q=q.trim().toLowerCase();return TOPICS.map(function(t,i){return[t,i]}).filter(function(x){return !q||(x[0][1]+" "+x[0][0]).toLowerCase().indexOf(q)>-1})}
+
+/* Videos and worksheets list */
+var mode="topic";
+function renderList(){var q=$("#vq").value,m=match(q),h="";
+if(!m.length){h='<p class="empty">No topics match “'+esc(q)+'”. Try a shorter word, such as “fraction”.</p>'}
+else if(mode==="az"){m.sort(function(a,b){return a[0][1].localeCompare(b[0][1])});h=m.map(function(x){return rowHTML(x[0],x[1])}).join("")}
+else{var last="";m.forEach(function(x){if(x[0][0]!==last){last=x[0][0];h+='<div class="cat">'+esc(last)+'</div>'}h+=rowHTML(x[0],x[1])})}
+$("#vlist").innerHTML=h}
+$("#vq").addEventListener("input",renderList);
+function setMode(m){mode=m;$("#bTopic").classList.toggle("on",m==="topic");$("#bAZ").classList.toggle("on",m==="az");renderList()}
+$("#bTopic").onclick=function(){setMode("topic")};$("#bAZ").onclick=function(){setMode("az")};
+
+/* Home search */
+function homeSearch(){var q=$("#hq").value,box=$("#hres");
+if(!q.trim()){box.innerHTML="";return}
+var m=match(q);
+box.innerHTML=m.length?m.slice(0,8).map(function(x){return rowHTML(x[0],x[1])}).join("")+(m.length>8?'<p><a href="#videos" id="seeall">See all '+m.length+' results</a></p>':""):'<p class="empty">No topics match “'+esc(q)+'”. Try a shorter word.</p>';
+var sa=$("#seeall");if(sa)sa.onclick=function(){$("#vq").value=q;renderList()}}
+$("#hq").addEventListener("input",homeSearch);
+$("#hsearch").addEventListener("submit",function(e){e.preventDefault();homeSearch()});
+
+/* Video dialog (also works for the home results) */
+document.addEventListener("click",function(e){var a=e.target.closest("a[data-v]");if(!a)return;e.preventDefault();
+var t=TOPICS[a.dataset.v],id=t[2],box=$("#vbox");$("#vdt").textContent=t[1];
+if(id){box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="'+esc(t[1])+'" allowfullscreen></iframe>';$("#vyt").style.display="";$("#vyt").href="https://www.youtube.com/watch?v="+encodeURIComponent(id)}
+else{box.innerHTML="<p>No video yet. Add this topic’s YouTube ID in the TOPICS list.</p>";$("#vyt").style.display="none"}
+$("#vd").showModal()});
+function closeV(){$("#vbox").innerHTML="";$("#vd").close()}
+$("#vclose").onclick=closeV;$("#vd").addEventListener("close",function(){$("#vbox").innerHTML=""});
+
+/* 5-a-Day */
+var MON=[["January",31],["February",28],["March",31],["April",30],["May",31],["June",30],["July",31],["August",31],["September",30],["October",31],["November",30],["December",31]];
+var tier=0,kind="questions";
+function render5(){
+$("#tiers").innerHTML=TIERS.map(function(t,i){return'<button type="button" class="ghost'+(i===tier?' on':'')+'" data-t="'+i+'">'+t+'</button>'}).join("");
+$("#modes").innerHTML=["questions","answers"].map(function(k){return'<button type="button" class="ghost'+(k===kind?' on':'')+'" data-k="'+k+'">'+(k==="questions"?"Questions":"Answers")+'</button>'}).join("");
+$("#months").innerHTML=MON.map(function(m,mi){var h='<div class="month"><h3>'+m[0]+'</h3><div class="days">';
+for(var d=1;d<=m[1];d++){var f=CFG.pdfFolder+"5-a-day/"+slug(TIERS[tier])+"/"+kind+"/"+String(mi+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")+".pdf";
+h+='<a href="'+f+'" target="_blank" rel="noopener" aria-label="'+m[0]+' '+d+', '+TIERS[tier]+' '+kind+'">'+d+'</a>'}
+return h+'</div></div>'}).join("")}
+$("#tiers").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b){tier=+b.dataset.t;render5()}});
+$("#modes").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b){kind=b.dataset.k;render5()}});
+
+/* Shop */
+function wa(text){return"https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(text)}
+$("#shop").innerHTML=PRODUCTS.map(function(p){return'<div class="card"><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><div class="price">'+CFG.currency+p.p+'</div><a class="btn" target="_blank" rel="noopener" href="'+wa("Hi, I’d like to order: "+p.n)+'">Order via WhatsApp</a></div>'}).join("");
+$("#contact").href=wa("Hi Achiever’s Academy");$("#contact").target="_blank";
+$("#yr").textContent=new Date().getFullYear();
+
+/* Routing on the hash */
+var ROUTES={home:"home",videos:"videos",worksheets:"videos","5-a-day":"5-a-day",cards:"cards",about:"about"};
+function route(){var r=location.hash.slice(1)||"home";if(!ROUTES[r])r="home";
+document.querySelectorAll("section.page").forEach(function(s){s.classList.toggle("show",s.id==="p-"+ROUTES[r])});
+document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});
+if(r==="worksheets"){$("#vtitle").textContent="Worksheets";$("#vlead").textContent="Open a worksheet or its answer sheet for any topic."}
+else if(r==="videos"){$("#vtitle").textContent="Videos and Worksheets";$("#vlead").textContent="Each topic has a video lesson, a practice worksheet and an answer sheet."}
+window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+renderList();render5();route();
+</script>
+</body>
+</html>

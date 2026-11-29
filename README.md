@@ -47,11 +47,66 @@
       padding-bottom: 0.4rem;
       margin-top: 0;
     }
+    h3 {
+      color: #1b365d;
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+    }
     ul {
       padding-left: 1.2rem;
     }
     li {
       margin-bottom: 0.5rem;
+    }
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .resource-box {
+      background-color: #f9fbfd;
+      border: 1px solid #dce6f2;
+      border-radius: 6px;
+      padding: 1.1rem 1.3rem;
+    }
+    .resource-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    .resource-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #d8e1eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .resource-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .resource-link {
+      display: inline-block;
+      background-color: #1b365d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .resource-link:hover {
+      background-color: #284b7e;
+    }
+    .test-link {
+      background-color: #0f766e;
+    }
+    .test-link:hover {
+      background-color: #115e59;
     }
     .cta-box {
       text-align: center;
@@ -84,12 +139,12 @@
 
   <header>
     <h1>Achiever's Academy</h1>
-    <p>Personalised Coaching for Academic Excellence & Competitive Exams</p>
+    <p>Personalised Coaching for Academic Excellence &amp; Competitive Exams</p>
   </header>
 
   <div class="container">
     <div class="card">
-      <h2>Classes & Curricula</h2>
+      <h2>Classes &amp; Curricula</h2>
       <ul>
         <li><strong>School Batches:</strong> Standards 2nd, 4th, 5th, 6th, 7th, 8th, 9th &amp; 10th</li>
         <li><strong>Junior College:</strong> 11th Commerce</li>
@@ -105,6 +160,51 @@
         <li>Pradnyashodh (प्रज्ञाशोध) Examination</li>
         <li>Ganit Sambodh (गणित संबोध) Examination</li>
       </ul>
+    </div>
+
+    <div class="card">
+      <h2>Student Resources &amp; Practice Zone</h2>
+      <p>Download sample board-pattern worksheets or attempt quick online self-assessment quizzes.</p>
+      
+      <div class="resource-grid">
+        <!-- Sample Worksheets Column -->
+        <div class="resource-box">
+          <h3>Sample Worksheets (PDF)</h3>
+          <ul class="resource-list">
+            <li>
+              <span>Std 7 ICSE – Exponents &amp; Powers</span>
+              <a href="worksheets/std7-icse-exponents.pdf" class="resource-link" download>Download</a>
+            </li>
+            <li>
+              <span>Std 8 CBSE – Direct &amp; Inverse Proportion</span>
+              <a href="worksheets/std8-cbse-proportion.pdf" class="resource-link" download>Download</a>
+            </li>
+            <li>
+              <span>Std 10 SSC – Geometry Practice Set</span>
+              <a href="worksheets/std10-ssc-geometry.pdf" class="resource-link" download>Download</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Google Forms Tests Column -->
+        <div class="resource-box">
+          <h3>Online Practice Tests</h3>
+          <ul class="resource-list">
+            <li>
+              <span>Std 7 Scholarship – Mental Ability Quiz</span>
+              <a href="https://forms.gle/YOUR_FORM_LINK_1" target="_blank" rel="noopener" class="resource-link test-link">Start Test</a>
+            </li>
+            <li>
+              <span>Std 8 Science – Force &amp; Pressure MCQ</span>
+              <a href="https://forms.gle/YOUR_FORM_LINK_2" target="_blank" rel="noopener" class="resource-link test-link">Start Test</a>
+            </li>
+            <li>
+              <span>Std 10 Geography – Board MCQ Drill</span>
+              <a href="https://forms.gle/YOUR_FORM_LINK_3" target="_blank" rel="noopener" class="resource-link test-link">Start Test</a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
 
     <div class="card">
